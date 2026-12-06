@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 28px 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #00e5ff;
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      animation: glow 4s linear infinite;
+    }
+    .title { margin: 0 0 4px; font-size: 24px; text-align: center; }
+    .subtitle { margin: 0 0 20px; font-size: 14px; color: #a0a0b0; text-align: center; }
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; }
+    .input-wrap { position: relative; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: #140f3b;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input::placeholder { color: #6b6b85; }
+    input:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168, 85, 247, .25); }
+    input.invalid { border-color: #ff5c7a; }
+    .toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #a0a0b0; font-size: 12px; cursor: pointer;
+    }
+    .error { min-height: 16px; margin-top: 4px; font-size: 12px; color: #ff5c7a; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 6px 0 18px; font-size: 13px;
+    }
+    .row label { display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+    a { color: #7fb2e5; text-decoration: none; transition: color .2s; }
+    a:hover { color: #fff; text-decoration: underline; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover:not(:disabled) { background: #a855f7; transform: translateY(-1px); }
+    .btn:disabled { opacity: .7; cursor: not-allowed; }
+    .signup { margin: 18px 0 0; font-size: 13px; text-align: center; color: #a0a0b0; }
+    @keyframes glow {
+      0%, 100% { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, .6); }
+      50%      { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, .6); }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <h1 class="title">Welcome Back</h1>
+    <p class="subtitle">Please sign in to continue</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Enter your username" autocomplete="username">
+        <div class="error" id="userError"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="toggle" id="toggle">Show</button>
+        </div>
+        <div class="error" id="passError"></div>
+      </div>
+
+      <div class="row">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn" id="loginBtn">Login</button>
+    </form>
+
+    <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const user = document.getElementById("username");
+    const pass = document.getElementById("password");
+    const btn = document.getElementById("loginBtn");
+    const toggle = document.getElementById("toggle");
+
+    toggle.addEventListener("click", () => {
+      const show = pass.type === "password";
+      pass.type = show ? "text" : "password";
+      toggle.textContent = show ? "Hide" : "Show";
+    });
+
+    function check(input, errorId, message) {
+      const empty = input.value.trim() === "";
+      input.classList.toggle("invalid", empty);
+      document.getElementById(errorId).textContent = empty ? message : "";
+      return !empty;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const okUser = check(user, "userError", "Username is required");
+      const okPass = check(pass, "passError", "Password is required");
+      if (!okUser || !okPass) return;
+
+      btn.disabled = true;
+      btn.textContent = "Please wait..."
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = "Login";
+      }, 15000);
+    });
+  </script>
+</body>
+</html>
